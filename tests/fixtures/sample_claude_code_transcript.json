@@ -1,0 +1,97 @@
+[
+  {
+    "type": "human",
+    "content": "Hey, I'm Josh. I'm working on a new project called Paradox — it's a network of Raspberry Pi nodes that capture camera and audio from around my house. I want to feed the data into my memory system.",
+    "timestamp": "2026-04-05T14:22:01Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Nice — Paradox sounds like an ambitious physical-world memory capture system. What's your current hardware setup for the Pi nodes?"
+      }
+    ],
+    "timestamp": "2026-04-05T14:22:08Z"
+  },
+  {
+    "type": "human",
+    "content": "Three nodes so far: office, kitchen, bedroom. Each one has a Pi Zero 2W with an ArduCam IMX708 12MP camera and a WM8960 audio HAT. I swapped from the OwlSight 64MP last week because the field of view was too narrow.",
+    "timestamp": "2026-04-05T14:22:45Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "That's a solid stack. The IMX708's 120° wide-angle should give you much better coverage than the OwlSight. Are the nodes streaming continuously or motion-triggered?"
+      }
+    ],
+    "timestamp": "2026-04-05T14:22:58Z"
+  },
+  {
+    "type": "human",
+    "content": "Motion-triggered right now. I'm using a daemon.py that runs lores 320x240 motion detection and kicks into 1280x720 @ 15fps MJPEG when it sees movement. Audio HAT picks up voice too.",
+    "timestamp": "2026-04-05T14:23:30Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Smart — that's a good bandwidth/quality tradeoff for a Pi Zero 2W. Where are you storing the captured clips?"
+      }
+    ],
+    "timestamp": "2026-04-05T14:23:41Z"
+  },
+  {
+    "type": "human",
+    "content": "On a Ugreen NAS at 192.168.0.130 — 13TB, mounted via SMB. I access it via the Picasso switch. Next step is pumping the clips through a GPU box at 192.168.0.164 for inference.",
+    "timestamp": "2026-04-05T14:24:15Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Got it. A local NAS + dedicated GPU box is the right architecture for this. What model are you running on the GPU side?"
+      }
+    ],
+    "timestamp": "2026-04-05T14:24:28Z"
+  },
+  {
+    "type": "human",
+    "content": "Qwen 2.5 7B via Ollama for now. I want to swap to a multimodal model soon for the vision side. Also — correction on what I said earlier: I prefer bun over npm now, I switched last month. All my new projects use bun.",
+    "timestamp": "2026-04-05T14:25:02Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Noted on the bun preference. Qwen 2.5 7B is a solid starting point — for multimodal you might look at Qwen2-VL or LLaVA-Next."
+      }
+    ],
+    "timestamp": "2026-04-05T14:25:18Z"
+  },
+  {
+    "type": "human",
+    "content": "I decided to use TypeScript for the frontend — I tried JavaScript first but the type safety is worth it for this kind of project. React 18 + Vite + Tauri 2.0.",
+    "timestamp": "2026-04-05T14:26:01Z"
+  },
+  {
+    "type": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "That's the right stack for a native-feeling desktop app with a modern frontend. Tauri 2.0 is much nicer than 1.x."
+      }
+    ],
+    "timestamp": "2026-04-05T14:26:14Z"
+  },
+  {
+    "type": "human",
+    "content": "ok thanks, let me go grab coffee",
+    "timestamp": "2026-04-05T14:26:30Z"
+  }
+]

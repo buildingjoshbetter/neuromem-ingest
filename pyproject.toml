@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuromem-ingest"
+version = "0.2.0"
+description = "Automatic memory ingestion for Claude Code — hooks + biomimetic-inspired encoding gate + dedup for the Neuromem memory system"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Joshua Adler", email = "josh@neuromem.ai" },
+]
+maintainers = [
+    { name = "Joshua Adler", email = "josh@neuromem.ai" },
+]
+keywords = [
+    "memory",
+    "llm",
+    "claude",
+    "claude-code",
+    "rag",
+    "agent-memory",
+    "neuromem",
+    "hooks",
+    "ingestion",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    # neuromem-core provides the underlying memory storage, hybrid search,
+    # and salience/predictive scoring modules that the ingestion pipeline
+    # delegates to. PyPI has 0.1.0 and 0.1.1; both have the APIs we need
+    # (compute_message_salience, compute_surprise_score, search_hybrid,
+    # Memory). Upper bound deliberately wide until the API stabilizes.
+    "neuromem-core>=0.1.1,<0.3.0",
+]
+
+[project.optional-dependencies]
+# Ollama uses OpenAI-compatible API, no extra deps needed
+ollama = []
+# OpenRouter is called via urllib directly, no SDK required
+openrouter = []
+# Anthropic is called via urllib directly, no SDK required
+anthropic = []
+# Test and development dependencies
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+]
+# Convenience bundle for all LLM backends
+all = []
+
+[project.urls]
+Homepage = "https://github.com/buildingjoshbetter/neuromem-ingest"
+Repository = "https://github.com/buildingjoshbetter/neuromem-ingest"
+Issues = "https://github.com/buildingjoshbetter/neuromem-ingest/issues"
+Changelog = "https://github.com/buildingjoshbetter/neuromem-ingest/blob/main/CHANGELOG.md"
+
+[project.scripts]
+neuromem-ingest = "neuromem_ingest.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["neuromem_ingest"]
+
+# Force-include CLAUDE_TEMPLATE.md inside the package namespace so the
+# installer can read it from ``Path(__file__).parent / "CLAUDE_TEMPLATE.md"``
+# at runtime. Without this the file lives at the repo root in editable
+# installs but never makes it into the wheel, and ``neuromem-ingest install``
+# silently prints ``[WARN] Template not found`` for PyPI users.
+[tool.hatch.build.targets.wheel.force-include]
+"CLAUDE_TEMPLATE.md" = "neuromem_ingest/CLAUDE_TEMPLATE.md"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

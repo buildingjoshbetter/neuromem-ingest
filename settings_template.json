@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 {{HOOKS_DIR}}/session_start.py"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "python3 {{HOOKS_DIR}}/user_prompt_submit.py"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 {{HOOKS_DIR}}/stop.py"
+      }
+    ],
+    "PreCompact": [
+      {
+        "type": "command",
+        "command": "python3 {{HOOKS_DIR}}/compact.py"
+      }
+    ]
+  },
+  "_neuromem_config": {
+    "user_id": "",
+    "db_path": "",
+    "gate_threshold": 0.30,
+    "min_messages": 5,
+    "llm_provider": "auto",
+    "notes": [
+      "All 4 hooks are installed by `neuromem-ingest install`.",
+      "Set NEUROMEM_USER_ID env var or pass --user to install.",
+      "Set NEUROMEM_DB_PATH or pass --db for a custom database location.",
+      "Gate threshold: 0.0 = store everything, 1.0 = store nothing, 0.3 = balanced.",
+      "Run `neuromem-ingest status` to verify hooks are installed and LLM backend is available.",
+      "Background ingestion logs land in ~/.neuromem/logs/{session_id}.log",
+      "Per-fact decision traces land in ~/.neuromem/traces/{session_id}.json"
+    ]
+  }
+}
